@@ -5,6 +5,8 @@ We shorten 'Encrypted Remote File System' to 'ERFS' (pronounced _Oerfz_) through
 
 THC-RFS provides a free server to test and use ERFSz. 
 
+THC-RFS is available here: [https://github.com/hackerschoice/thc-rfs-client](https://github.com/hackerschoice/thc-rfs-client).
+
 ## Requirements
 
  1. Multi platform support (at least Linux & MacOS).
