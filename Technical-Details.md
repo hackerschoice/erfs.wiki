@@ -10,7 +10,7 @@
  1. Simple: '1 command' to set up and access an Encrypted Remote File System.
  1. Use existing tools and applications without any new development (beside a bash script).
 
-THC-RFS makes use of both tools: EncFS and SSHFS. Firstly a SSHFS file system is mounted from a remote server and then EncFS is used to create an encrypted file system on top of the remotely mounted SSHFS file system.
+THC-RFS makes use of two existing tools: EncFS and SSHFS. Firstly a SSHFS file system is mounted from a remote server and then EncFS is used to create an encrypted file system on top of the remotely mounted SSHFS file system.
 
 ## SSHFS:
 
