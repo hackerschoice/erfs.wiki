@@ -1,5 +1,3 @@
-
-# Technical details
 # 'Encrypted Remote File System'
 
 
@@ -46,19 +44,21 @@ Server: Creating a new Remote File Share....
         ##############################################
 ``` 
 
-## THC-RFS SERVER
+## THC-RFS-SERVER
 
-The server is running in a docker container to allow rapid and deployment.
+The server is running in a docker container to allow rapid deployment.
 
 Each share is generated under its own Linux User (created on the fly). The encrypted data is stored in a chroot()-ed directory (different chroot-directory for each user/share).
 
 The server side implementation is open source (for anyone to review): [https://github.com/hackerschoice/docker-thc-rfs-server](https://github.com/hackerschoice/docker-thc-rfs-server).
 
+Please refer to the [GitHub project](https://github.com/hackerschoice/docker-thc-rfs-server) to run your own server.
+
 ## THC-RFS INIT
 
 Generates a SHARE-SECRET and derives ssh-password, ssh-username, EncFS-password and fs-id. Connects to the server and instruct the server to create a new SSHFS file system with a new user and password.
 
-## THC-RFS mount
+## THC-RFS MOUNT
 
 The client derives the credentials from the SHARE-SECRET and mounts the Remote File System via SSHFS. The client then uses EncFS to start the encryption on the mounted file system.
 
