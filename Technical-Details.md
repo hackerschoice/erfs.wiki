@@ -1,5 +1,6 @@
 
-# Technical details for an 'Encrypted Remote File System'
+# Technical details
+# 'Encrypted Remote File System'
 
 
 ## Requirements:
@@ -28,6 +29,22 @@ THC-RFS makes use of both tools: EncFS and SSHFS. Firstly a SSHFS file system is
 The control flow of any access is: Userland -> Fuse -> Userland(EncFS) -> Fuse -> Userland(SSHFS) -> Network(SSH).
 
 Please note that SSHFS is only used as a convenient transport mechanism to push the data to the server. Any clear-text protocol could be used instead without compromising the data-confidentiality (which is provided by EncFS). Thus SSHFS (unnecessarily) adds a second layer of data encrypted (transport).
+
+THC-RFS uses Deterministic Key Derivation (like Bitcoin does) to remove the need for certificates or a Public Key Infrastructure. A Master-Key (SHARE-SECRET) is generated on the User's computer for a new Encrypted Remote File System. THC-RFS then uses the Master-Key to derive the EncFS password and SSHFS-keys. This means that only the SHARE-SECRET is needed to access the Encrypted Remote File. This feature allows multiple users to access the same share without having to share any ssh-keys or encryption keys beside the SHARE-SECRET.
+
+```
+$ thc-rfs init
+Server: Creating a new Remote File Share....
+
+--> You MUST remember this SHARE-SECRET. Access to the data is lost <--
+--> *FOREVER* if the SHARE-SECRET is lost. KEEP IT SAFE.            <--
+
+        ##############################################
+        ##                                          ##
+        ##  SHARE-SECRET: aDe5F2ik3x35x7pfAEAWdC5Y  ##
+        ##                                          ##
+        ##############################################
+``` 
 
 ## EncFS Security concerns:
 There are some publicly discussed security concerns in regards to EncFS. In summary those are:
