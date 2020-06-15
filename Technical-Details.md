@@ -69,7 +69,7 @@ Generates a SHARE-SECRET and derives ssh-password, ssh-username, EncFS-password 
 
 The client derives the credentials from the SHARE-SECRET and mounts the remote file system via SSHFS. The client then uses EncFS to start the encryption on the mounted file system.
 
-Two users using the same SHARE-SECRET when using the 'thc-rfs mount' command will both mount and access the same ERFS simultaneously.  
+**Two users using the same SHARE-SECRET when using the 'thc-rfs mount' command will both mount and access the same ERFS simultaneously.  **
 
 ## EncFS Security concerns
 There are some publicly discussed security concerns in regards to EncFS. In summary those are:
