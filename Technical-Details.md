@@ -1,7 +1,7 @@
 # 'Encrypted Remote File System'
 
 
-## Requirements:
+## Requirements
 
  1. Multi platform support (at least Linux & MacOS).
  1. Collaboration and the ability to (easily) access the Encrypted Remote File System by multiple users at the same time.
@@ -10,15 +10,17 @@
  1. Simple: '1 command' to set up and access an Encrypted Remote File System.
  1. Use existing tools and applications without any new development (beside a bash script).
 
+## Overview
+
 THC-RFS makes use of two existing tools: EncFS and SSHFS. Firstly a SSHFS file system is mounted from a remote server and then EncFS is used to create an encrypted file system on top of the remotely mounted SSHFS file system.
 
-## SSHFS:
+## SSHFS
 
 Mounting remote file system is already possible by using SSHFS. SSHFS is an application that utilises FuSE over SSH. FuSE is a novel new feature of most OS that allow Users (without root/superuser privileges) to mount a file system and redirect all I/O operations to an application. SSHFS makes use of this new feature and handles all I/O requests. SSHFS then uses the existing SFTP (SSH) technology to forward the I/O requests to a remote server running OpenSSH.
 
 SSHFS on its own is not sufficient. SSHFS encrypted the data in transit only and the data is decrypted on the server side. It would allow a rogue server operator to access the data.
 
-## EncFS:
+## EncFS
 
 EncFS is a free FUSE-based cryptographic filesystem. It supports 'ad-hoc' growing.
 
@@ -62,7 +64,7 @@ Generates a SHARE-SECRET and derives ssh-password, ssh-username, EncFS-password 
 
 The client derives the credentials from the SHARE-SECRET and mounts the Remote File System via SSHFS. The client then uses EncFS to start the encryption on the mounted file system.
 
-## EncFS Security concerns:
+## EncFS Security concerns
 There are some publicly discussed security concerns in regards to EncFS. In summary those are:
 
 1. A rogue server operator can observe how many files a user creates and the size of each file. 
