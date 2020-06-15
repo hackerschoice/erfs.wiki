@@ -1,7 +1,7 @@
 # 'Encrypted Remote File System'
 
 
-We shorten 'Encrypted Remote File System' to 'ERFS' (pronounced _Oerfz_) throughout this documentation.
+We shorten 'Encrypted Remote File System' to 'ERFS' (pronounced _Örfz_) throughout this documentation.
 
 THC-RFS provides a free server to test and use ERFSz. 
 
