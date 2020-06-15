@@ -1,6 +1,7 @@
 
 # Technical details for an 'Encrypted Remote File System'
 
+
 ## Requirements:
 
  1. Multi platform support (at least Linux & MacOS).
