@@ -31,7 +31,7 @@ EncFS is a free FUSE-based cryptographic filesystem. It supports 'ad-hoc' growth
 
 ## THC-RFS
 
-The control flow of any access is: Userland -> Fuse -> Userland(EncFS) -> Fuse -> Userland(SSHFS) -> Network(SSH).
+The control flow of any access is: Userland(ls) -> Kernel(Fuse) -> Userland(EncFS) -> Kernel(Fuse) -> Userland(SSHFS) -> Network(SSH).
 
 Please note that SSHFS is only used as a convenient transport mechanism to push the data to the server. Any clear-text protocol could be used instead without compromising the data-confidentiality (which is provided by EncFS). Thus SSHFS (unnecessarily) adds a second layer of data encrypted (transport).
 
