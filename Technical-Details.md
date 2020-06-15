@@ -3,6 +3,8 @@
 
 We shorten 'Encrypted Remote File System' to 'ERFS' (pronounced _Oerfz_) throughout this documentation.
 
+THC-RFS provides a free server to test and use ERFSz. 
+
 ## Requirements
 
  1. Multi platform support (at least Linux & MacOS).
@@ -11,7 +13,7 @@ We shorten 'Encrypted Remote File System' to 'ERFS' (pronounced _Oerfz_) through
  1. Data to remain secure even if the server is compromised.
  1. Simple: '1 command' to set up and access an ERFS.
  1. Use existing tools and applications without any new development (beside a bash script).
- 1. Ad-Hoc growth and no need to specify the size of the ERFS on setup.
+ 1. Ad-Hoc/dynamic growth. No need to specify the max size of the ERFS during setup.
 
 ## Overview
 
