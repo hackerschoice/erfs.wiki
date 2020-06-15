@@ -7,6 +7,8 @@ THC-RFS provides a free server to test and use ERFSz.
 
 THC-RFS is available here: [https://github.com/hackerschoice/thc-rfs-client](https://github.com/hackerschoice/thc-rfs-client).
 
+THC-RFS is an easy-to-use, easy-to-setup, no-headache secure file system with the encrypted data being stored on a remote server/cloud and inaccessible to a rogue server operator.
+
 ## Requirements
 
  1. Multi platform support (at least Linux & MacOS).
