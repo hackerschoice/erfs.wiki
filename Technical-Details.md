@@ -1,14 +1,17 @@
 # 'Encrypted Remote File System'
 
 
+We shorten 'Encrypted Remote File System' to 'ERFS' (pronounced _Oerfz_) throughout this documentation.
+
 ## Requirements
 
  1. Multi platform support (at least Linux & MacOS).
- 1. Collaboration and the ability to (easily) access the Encrypted Remote File System by multiple users at the same time.
+ 1. Collaboration and the ability to (easily) access the ERFS by multiple users at the same time.
  1. No Public Key Infrastructure. Everything to work by 'Deterministic Key Derivation'.
  1. Data to remain secure even if the server is compromised.
- 1. Simple: '1 command' to set up and access an Encrypted Remote File System.
+ 1. Simple: '1 command' to set up and access an ERFS.
  1. Use existing tools and applications without any new development (beside a bash script).
+ 1. Ad-Hoc growth and no need to specify the size of the ERFS on setup.
 
 ## Overview
 
@@ -22,7 +25,7 @@ SSHFS on its own is not sufficient. SSHFS encrypted the data in transit only and
 
 ## EncFS
 
-EncFS is a free FUSE-based cryptographic filesystem. It supports 'ad-hoc' growing.
+EncFS is a free FUSE-based cryptographic filesystem. It supports 'ad-hoc' growth and does not require a pre-set size.
 
 ## THC-RFS
 
@@ -30,11 +33,11 @@ The control flow of any access is: Userland -> Fuse -> Userland(EncFS) -> Fuse -
 
 Please note that SSHFS is only used as a convenient transport mechanism to push the data to the server. Any clear-text protocol could be used instead without compromising the data-confidentiality (which is provided by EncFS). Thus SSHFS (unnecessarily) adds a second layer of data encrypted (transport).
 
-THC-RFS uses Deterministic Key Derivation (like Bitcoin does) to remove the need for certificates or a Public Key Infrastructure. A Master-Key (SHARE-SECRET) is generated on the User's computer for a new Encrypted Remote File System. THC-RFS then uses the Master-Key to derive the EncFS password and SSHFS-keys. This means that only the SHARE-SECRET is needed to access the Encrypted Remote File. This feature allows multiple users to access the same share without having to share any ssh-keys or encryption keys beside the SHARE-SECRET.
+THC-RFS uses Deterministic Key Derivation (like Bitcoin does) to remove the need for certificates or a Public Key Infrastructure. A Master-Key (SHARE-SECRET) is generated on the User's computer for a new ERFS. THC-RFS then uses the Master-Key to derive the EncFS password and SSHFS-keys. This means that only the SHARE-SECRET is needed to access the ERFS. This feature allows multiple users to access the same share without having to share any ssh-keys or encryption keys beside the SHARE-SECRET.
 
 ```
 $ thc-rfs init
-Server: Creating a new Remote File Share....
+Server: Creating a new ERFS....
 
 --> You MUST remember this SHARE-SECRET. Access to the data is lost <--
 --> *FOREVER* if the SHARE-SECRET is lost. KEEP IT SAFE.            <--
@@ -62,7 +65,7 @@ Generates a SHARE-SECRET and derives ssh-password, ssh-username, EncFS-password 
 
 ## THC-RFS MOUNT
 
-The client derives the credentials from the SHARE-SECRET and mounts the Remote File System via SSHFS. The client then uses EncFS to start the encryption on the mounted file system.
+The client derives the credentials from the SHARE-SECRET and mounts the remote file system via SSHFS. The client then uses EncFS to start the encryption on the mounted file system.
 
 ## EncFS Security concerns
 There are some publicly discussed security concerns in regards to EncFS. In summary those are:
