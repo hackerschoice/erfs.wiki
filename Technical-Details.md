@@ -3,11 +3,11 @@
 
 We shorten 'Encrypted Remote File System' to 'ERFS' (pronounced _Örfz_) throughout this documentation.
 
-THC-RFS provides a free server to test and use ERFSz. 
+THC provides a free server to test and use ERFSz. 
 
-THC-RFS is available here: [https://github.com/hackerschoice/thc-rfs-client](https://github.com/hackerschoice/thc-rfs-client).
+ERFS-CLIENT is available here: [https://github.com/hackerschoice/erfs-client](https://github.com/hackerschoice/erfs-client).
 
-THC-RFS is an easy-to-use, easy-to-setup, no-headache secure file system with the encrypted data being stored on a remote server/cloud and inaccessible to a rogue server operator.
+ERFS-CLIENT is an easy-to-use, easy-to-setup, no-headache secure file system with the encrypted data being stored on a remote server/cloud and inaccessible to a rogue server operator.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ THC-RFS is an easy-to-use, easy-to-setup, no-headache secure file system with th
 
 ## Overview
 
-THC-RFS makes use of two existing tools: EncFS and SSHFS. Firstly a SSHFS file system is mounted from a remote server and then EncFS is used to create an encrypted file system on top of the remotely mounted SSHFS file system.
+ERFS-CLIENT makes use of two existing tools: EncFS and SSHFS. Firstly a SSHFS file system is mounted from a remote server and then EncFS is used to create an encrypted file system on top of the remotely mounted SSHFS file system.
 
 ## SSHFS
 
@@ -33,16 +33,16 @@ SSHFS on its own is not sufficient. SSHFS encrypted the data in transit only and
 
 EncFS is a free FUSE-based cryptographic filesystem. It supports 'ad-hoc' growth and does not require a pre-set size.
 
-## THC-RFS
+## ERFS-CLIENT
 
 The control flow of any access is: Userland(ls) -> Kernel(Fuse) -> Userland(EncFS) -> Kernel(Fuse) -> Userland(SSHFS) -> Network(SSH).
 
 Please note that SSHFS is only used as a convenient transport mechanism to push the data to the server. Any clear-text protocol could be used instead without compromising the data-confidentiality (which is provided by EncFS). Thus SSHFS (unnecessarily) adds a second layer of data encrypted (transport).
 
-THC-RFS uses Deterministic Key Derivation (like Bitcoin does) to remove the need for certificates or a Public Key Infrastructure. A Master-Key (SHARE-SECRET) is generated on the User's computer for a new ERFS. THC-RFS then uses the Master-Key to derive the EncFS password and SSHFS-keys. This means that only the SHARE-SECRET is needed to access the ERFS. This feature allows multiple users to access the same share without having to share any ssh-keys or encryption keys beside the SHARE-SECRET.
+THC-RFS uses Deterministic Key Derivation (like Bitcoin does) to remove the need for certificates or a Public Key Infrastructure. A Master-Key (SHARE-SECRET) is generated on the User's computer for a new ERFS. ERFS-CLIENT then uses the Master-Key to derive the EncFS password and SSHFS-keys. This means that only the SHARE-SECRET is needed to access the ERFS. This feature allows multiple users to access the same share without having to share any ssh-keys or encryption keys beside the SHARE-SECRET.
 
 ```
-$ thc-rfs init
+$ erfs init
 Server: Creating a new ERFS....
 
 --> You MUST remember this SHARE-SECRET. Access to the data is lost <--
@@ -55,21 +55,21 @@ Server: Creating a new ERFS....
         ##############################################
 ``` 
 
-## THC-RFS-SERVER
+## ERFS-SERVER
 
 The server is running in a docker container to allow rapid deployment.
 
 Each share is generated under its own Linux User (created on the fly). The encrypted data is stored in a chroot()-ed directory (different chroot-directory for each user/share).
 
-The server side implementation is open source (for anyone to review): [https://github.com/hackerschoice/docker-thc-rfs-server](https://github.com/hackerschoice/docker-thc-rfs-server).
+The server side implementation is open source (for anyone to review): [https://github.com/hackerschoice/docker-erfs-server](https://github.com/hackerschoice/docker-erfs-server).
 
-Please refer to the [GitHub project](https://github.com/hackerschoice/docker-thc-rfs-server) to run your own server.
+Please refer to the [GitHub project](https://github.com/hackerschoice/docker-erfs-server) to run your own server.
 
-## THC-RFS INIT
+## ERFS INIT
 
 Generates a SHARE-SECRET and derives ssh-password, ssh-username, EncFS-password and fs-id. Connects to the server and instruct the server to create a new SSHFS file system with a new user and password.
 
-## THC-RFS MOUNT
+## ERFS MOUNT
 
 The client derives the credentials from the SHARE-SECRET and mounts the remote file system via SSHFS. The client then uses EncFS to start the encryption on the mounted file system.
 
@@ -81,7 +81,7 @@ There are some publicly discussed security concerns in regards to EncFS. In summ
 1. A rogue server operator can observe how many files a user creates and the size of each file. 
 2. A rogue server operator can delete your data (for example by destroying the server).
 
-None of these security concerns are relevant to us. THC-RFS's focus is on data confidentiality and a rogue server operator can not decrypt the data. EncFS in this respect is as secure as any other encrypted file system.
+None of these security concerns are relevant to us. ERFS-CLIENT's focus is on data confidentiality and a rogue server operator can not decrypt the data. EncFS in this respect is as secure as any other encrypted file system.
 
 
 
